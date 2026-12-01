@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Python Academy</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wordmark"><span class="mark"></span><span>Python Academy</span></div>
+    <div class="topbar-right">
+      <span class="pill" id="streak-pill" title="Learning streak">0 day streak</span>
+      <button class="ghost-btn" id="voice-toggle" title="Voice mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="panel sidebar" id="panel-lessons">
+      <div class="progress-card">
+        <div class="level-row">
+          <div><div class="eyebrow">Current level</div><div class="level" id="level"></div></div>
+          <div class="week-badge" id="week-badge">Week 1/12</div>
+        </div>
+        <div class="bar"><div class="bar-fill" id="progress-bar"></div></div>
+        <div class="current-topic">
+          <div class="eyebrow">Current topic</div>
+          <div class="topic-name" id="current-topic"></div>
+        </div>
+        <dl class="stats">
+          <div><dt>Topics mastered</dt><dd id="stat-mastered">0</dd></div>
+          <div><dt>Projects done</dt><dd id="stat-projects">0</dd></div>
+          <div><dt>Exercises</dt><dd id="stat-exercises">0</dd></div>
+          <div><dt>Test average</dt><dd id="stat-tests">-</dd></div>
+        </dl>
+      </div>
+
+      <div class="weak-block" id="weak-block" hidden>
+        <div class="eyebrow">Worth revisiting</div>
+        <ul id="weak-list"></ul>
+      </div>
+
+      <div class="mistake-block" id="mistake-block" hidden>
+        <div class="eyebrow">Recurring slips</div>
+        <ul id="mistake-list"></ul>
+      </div>
+
+      <div class="map-head">
+        <span class="eyebrow">Curriculum</span>
+        <span class="map-legend"><i class="dot done"></i>done<i class="dot current"></i>now<i class="dot locked"></i>later</span>
+      </div>
+      <nav class="curriculum" id="curriculum"></nav>
+    </aside>
+
+    <section class="panel chat" id="panel-chat">
+      <div class="chat-head">
+        <div class="teacher">
+          <div class="avatar">PA</div>
+          <div>
+            <div class="teacher-name">Your tutor</div>
+            <div class="teacher-status" id="teacher-status">Loading Python...</div>
+          </div>
+        </div>
+        <button class="ghost-btn small" id="restart-lesson">Re-explain topic</button>
+      </div>
+      <div class="thread" id="thread" aria-live="polite"></div>
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="Ask anything, or tell me where you're stuck..."></textarea>
+        <button id="send" class="send-btn" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="voice-hint" id="voice-hint" hidden><span class="pulse"></span> Listening — speak, then pause.</div>
+    </section>
+
+    <section class="panel editor-panel" id="panel-code">
+      <div class="editor-head">
+        <div class="file-tab"><span class="dotfile"></span> exercise.py</div>
+        <div class="editor-actions">
+          <button class="ghost-btn small" id="btn-clear">Clear output</button>
+          <button class="primary-btn small" id="btn-run" disabled>Run</button>
+        </div>
+      </div>
+      <div class="editor-body">
+        <div class="gutter" id="gutter">1</div>
+        <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="# write your Python here"></textarea>
+      </div>
+      <div class="stdin-row">
+        <label class="eyebrow" for="stdin">stdin (one line per input())</label>
+        <textarea id="stdin" rows="2" placeholder="Type what input() should return, one answer per line" spellcheck="false"></textarea>
+      </div>
+      <div class="console-head">
+        <span class="eyebrow">Output</span>
+        <span class="console-status" id="console-status"></span>
+      </div>
+      <pre class="console" id="console">Press Run to execute your code.</pre>
+      <div class="editor-foot">
+        <button class="submit-btn" id="btn-submit" disabled>Submit to tutor</button>
+        <button class="ghost-btn small" id="btn-hint">I need a hint</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-tabs">
+    <button data-tab="lessons">Lessons</button>
+    <button data-tab="chat" class="active">Tutor</button>
+    <button data-tab="code">Code</button>
+  </nav>
+
+  <script src="curriculum.js"></script>
+  <script src="storage.js"></script>
+  <script src="review-py.js"></script>
+  <script src="runner.js"></script>
+  <script src="tutor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
